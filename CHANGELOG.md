@@ -2,6 +2,11 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.2.1, 2026-12-01
+
+- The generated client sets `HttpOnly` and `Secure` on the `api` cookie it builds in `NewOpenWebsocketRequest`. The cookie is sent through `AddCookie`, which writes only the name and value, so requests are unchanged.
+- Added `templates/client.tmpl`, a copy of the oapi-codegen client template with that one change, and registered it in `config.yaml` under `user-templates`. This clears the two blocking semgrep findings. No exported identifiers changed.
+
 ## v0.2.0, 2026-11-24
 
 - `ContractRules.TifDefaults.TIF` changed from `*string` to `*ContractRulesTifDefaultsTIF`. New constants cover `DAY`, `EPD`, `ERL`, `GTC`, `IOC`, `OPG` and `PAX`. Callers that assign or read a plain string must convert.

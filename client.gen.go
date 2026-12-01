@@ -46991,8 +46991,10 @@ func NewOpenWebsocketRequest(server string, params *OpenWebsocketParams) (*http.
 		}
 
 		cookie0 := &http.Cookie{
-			Name:  "api",
-			Value: cookieParam0,
+			Name:     "api",
+			Value:    cookieParam0,
+			HttpOnly: true,
+			Secure:   true,
 		}
 		req.AddCookie(cookie0)
 

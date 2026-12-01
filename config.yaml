@@ -5,5 +5,7 @@ generate:
 output: client.gen.go
 output-options:
   resolve-type-name-collisions: true
+  user-templates:
+    client.tmpl: templates/client.tmpl
 compatibility:
   always-prefix-enum-values: true
