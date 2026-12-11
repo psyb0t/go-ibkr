@@ -2,6 +2,12 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.2.2, 2026-12-11
+
+- Raised the minimum Go version in `go.mod` from 1.26.11 to 1.26.12, which fixes three standard library vulnerabilities found by govulncheck, including GO-2026-7049 in `net/http`.
+- The development image is based on `golang:1.26.12-trixie`, pinned by its new digest. The Go version in the setup reference for the `go-ibkr` skill is updated to match.
+- No exported identifiers changed.
+
 ## v0.2.1, 2026-12-01
 
 - The generated client sets `HttpOnly` and `Secure` on the `api` cookie it builds in `NewOpenWebsocketRequest`. The cookie is sent through `AddCookie`, which writes only the name and value, so requests are unchanged.
