@@ -2,6 +2,16 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.3.0, 2026-12-16
+
+- Breaking: `FetchDividends1Params.CountryCode` and `FetchDividends1Params.Year` changed from `string` to `[]string`. `FetchDividends1Params` is no longer comparable.
+- Breaking: `ErrorResponseSchema.Error` and `ErrorResponseSchema.Message` were removed. Added `ErrorResponseSchema.Detail`, `Instance`, `Reason` and `Title`.
+- Breaking: error bodies moved to `application/problem+json` fields. `JSON400`, `JSON401`, `JSON404` and `JSON500` and their `GetJSON*` methods were removed from `CreateTaxVoucherRequestsResponse`, `DownloadFileResponse`, `FetchDividends1Response`, `GetActiveCountryListResponse`, `GetCurrentState1Response` and `GetYearsResponse`, where the spec no longer lists them. The replacements are `ApplicationproblemJSON400`, `ApplicationproblemJSON401` and `ApplicationproblemJSON500` with `GetApplicationproblemJSON*` methods, only for the codes each response has. `DownloadFileResponse` and `GetCurrentState1Response` no longer have a 404 field.
+- Added `Application.RequiresOnlineReview`, `Application.SemiElectronic`, `Application.SendEnvelope` and `AddAdditionalAccount.SemiElectronic`.
+- Added `AccountIdentifier` to `ChangeAccountHolderDetail` and `Customer`.
+- Added `PendingTasksResponse` and `RegistrationTasksResponse` fields `DocumentsMessage`, `FileData` and `FormDetails`, and `GetAccountsTasksParams.GetDocs`.
+- Added `TitleCode` constants `TitleCodeADMINISTRATOR`, `TitleCodeAccountant`, `TitleCodeCOMPLIANCECONTACT`, `TitleCodeCOMPLIANCEOFFICER`, `TitleCodeOutsideAuditor` and `TitleCodePolicyTrader`. `TitleCode.Valid` accepts them.
+
 ## v0.2.2, 2026-12-11
 
 - Raised the minimum Go version in `go.mod` from 1.26.11 to 1.26.12, which fixes three standard library vulnerabilities found by govulncheck, including GO-2026-7049 in `net/http`.

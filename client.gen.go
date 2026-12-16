@@ -7253,9 +7253,13 @@ func (e TaxResidencyTinType) Valid() bool {
 
 // Defines values for TitleCode.
 const (
+	TitleCodeADMINISTRATOR              TitleCode = "ADMINISTRATOR"
 	TitleCodeAccountHolder              TitleCode = "Account Holder"
+	TitleCodeAccountant                 TitleCode = "Accountant"
 	TitleCodeBENEFICIARY                TitleCode = "BENEFICIARY"
 	TitleCodeCEO                        TitleCode = "CEO"
+	TitleCodeCOMPLIANCECONTACT          TitleCode = "COMPLIANCE_CONTACT"
+	TitleCodeCOMPLIANCEOFFICER          TitleCode = "COMPLIANCE OFFICER"
 	TitleCodeCOMPOFFICER                TitleCode = "COMP_OFFICER"
 	TitleCodeCONTINGENT                 TitleCode = "CONTINGENT"
 	TitleCodeCUSTODIAN                  TitleCode = "CUSTODIAN"
@@ -7270,8 +7274,10 @@ const (
 	TitleCodeNONEMPLOYEE                TitleCode = "NON-EMPLOYEE"
 	TitleCodeOWNER                      TitleCode = "OWNER"
 	TitleCodeOtherOfficer               TitleCode = "Other Officer"
+	TitleCodeOutsideAuditor             TitleCode = "Outside Auditor"
 	TitleCodePARTNER                    TitleCode = "PARTNER"
 	TitleCodePRINCIPAL                  TitleCode = "PRINCIPAL"
+	TitleCodePolicyTrader               TitleCode = "Policy Trader"
 	TitleCodeRegisteredContact          TitleCode = "Registered Contact"
 	TitleCodeSECONDHOLDER               TitleCode = "SECOND HOLDER"
 	TitleCodeSECRETARY                  TitleCode = "SECRETARY"
@@ -7289,11 +7295,19 @@ const (
 // Valid indicates whether the value is a known member of the TitleCode enum.
 func (e TitleCode) Valid() bool {
 	switch e {
+	case TitleCodeADMINISTRATOR:
+		return true
 	case TitleCodeAccountHolder:
+		return true
+	case TitleCodeAccountant:
 		return true
 	case TitleCodeBENEFICIARY:
 		return true
 	case TitleCodeCEO:
+		return true
+	case TitleCodeCOMPLIANCECONTACT:
+		return true
+	case TitleCodeCOMPLIANCEOFFICER:
 		return true
 	case TitleCodeCOMPOFFICER:
 		return true
@@ -7323,9 +7337,13 @@ func (e TitleCode) Valid() bool {
 		return true
 	case TitleCodeOtherOfficer:
 		return true
+	case TitleCodeOutsideAuditor:
+		return true
 	case TitleCodePARTNER:
 		return true
 	case TitleCodePRINCIPAL:
+		return true
+	case TitleCodePolicyTrader:
 		return true
 	case TitleCodeRegisteredContact:
 		return true
@@ -11184,11 +11202,12 @@ type AchInstructionClientAccountInfoBankAccountTypeCode float32
 
 // AddAdditionalAccount defines model for AddAdditionalAccount.
 type AddAdditionalAccount struct {
-	Account   *Account      `json:"account,omitempty"`
-	AccountId *string       `json:"accountId,omitempty"`
-	Customer  *Customer     `json:"customer,omitempty"`
-	Documents *[]Document   `json:"documents,omitempty"`
-	Users     *[]UserSchema `json:"users,omitempty"`
+	Account        *Account      `json:"account,omitempty"`
+	AccountId      *string       `json:"accountId,omitempty"`
+	Customer       *Customer     `json:"customer,omitempty"`
+	Documents      *[]Document   `json:"documents,omitempty"`
+	SemiElectronic *bool         `json:"semiElectronic,omitempty"`
+	Users          *[]UserSchema `json:"users,omitempty"`
 }
 
 // AddCLPCapability defines model for AddCLPCapability.
@@ -11361,17 +11380,20 @@ type AnswerResponse struct {
 
 // Application defines model for Application.
 type Application struct {
-	Accounts           *[]Account                `json:"accounts,omitempty"`
-	AdditionalAccounts *[]AddAdditionalAccount   `json:"additionalAccounts,omitempty"`
-	Customer           *Customer                 `json:"customer,omitempty"`
-	Documents          *[]Document               `json:"documents,omitempty"`
-	Id                 *string                   `json:"id,omitempty"`
-	InputLanguage      *ApplicationInputLanguage `json:"inputLanguage,omitempty"`
-	MasterAccountId    *string                   `json:"masterAccountId,omitempty"`
-	PaperAccount       *bool                     `json:"paperAccount,omitempty"`
-	Questionnaires     *Questionnaires           `json:"questionnaires,omitempty"`
-	Translation        *bool                     `json:"translation,omitempty"`
-	Users              *[]UserSchema             `json:"users,omitempty"`
+	Accounts             *[]Account                `json:"accounts,omitempty"`
+	AdditionalAccounts   *[]AddAdditionalAccount   `json:"additionalAccounts,omitempty"`
+	Customer             *Customer                 `json:"customer,omitempty"`
+	Documents            *[]Document               `json:"documents,omitempty"`
+	Id                   *string                   `json:"id,omitempty"`
+	InputLanguage        *ApplicationInputLanguage `json:"inputLanguage,omitempty"`
+	MasterAccountId      *string                   `json:"masterAccountId,omitempty"`
+	PaperAccount         *bool                     `json:"paperAccount,omitempty"`
+	Questionnaires       *Questionnaires           `json:"questionnaires,omitempty"`
+	RequiresOnlineReview *bool                     `json:"requiresOnlineReview,omitempty"`
+	SemiElectronic       *bool                     `json:"semiElectronic,omitempty"`
+	SendEnvelope         *bool                     `json:"sendEnvelope,omitempty"`
+	Translation          *bool                     `json:"translation,omitempty"`
+	Users                *[]UserSchema             `json:"users,omitempty"`
 }
 
 // ApplicationInputLanguage defines model for Application.InputLanguage.
@@ -11752,6 +11774,7 @@ type CashAmountV2Type string
 // ChangeAccountHolderDetail defines model for ChangeAccountHolderDetail.
 type ChangeAccountHolderDetail struct {
 	AccountId               *string                                 `json:"accountId,omitempty"`
+	AccountIdentifier       *string                                 `json:"accountIdentifier,omitempty"`
 	Documents               *DocumentSubmission                     `json:"documents,omitempty"`
 	InputLanguage           *ChangeAccountHolderDetailInputLanguage `json:"inputLanguage,omitempty"`
 	NewAccountHolderDetails *[]AssociatedIndividual                 `json:"newAccountHolderDetails,omitempty"`
@@ -12033,6 +12056,7 @@ type CustodianType struct {
 // Customer defines model for Customer.
 type Customer struct {
 	AccountHolder              *IndividualApplicant   `json:"accountHolder,omitempty"`
+	AccountIdentifier          *string                `json:"accountIdentifier,omitempty"`
 	DirectTradingAccess        *bool                  `json:"directTradingAccess,omitempty"`
 	Email                      *string                `json:"email,omitempty"`
 	ExternalId                 *string                `json:"externalId,omitempty"`
@@ -12764,9 +12788,20 @@ type EnumerationType string
 
 // ErrorResponseSchema defines model for ErrorResponse.
 type ErrorResponseSchema struct {
-	Error   *string `json:"error,omitempty"`
-	Message *string `json:"message,omitempty"`
-	Status  *int64  `json:"status,omitempty"`
+	// Detail Example: Required parameter 'custAcctId' is missing.
+	Detail *string `json:"detail,omitempty"`
+
+	// Instance Example: /fetchDividends
+	Instance *string `json:"instance,omitempty"`
+
+	// Reason Example: A required parameter is missing.
+	Reason *string `json:"reason,omitempty"`
+
+	// Status Example: 400
+	Status *int64 `json:"status,omitempty"`
+
+	// Title Example: Bad Request
+	Title *string `json:"title,omitempty"`
 }
 
 // ExchangeAccess defines model for ExchangeAccess.
@@ -14882,9 +14917,12 @@ type PendingTask struct {
 type PendingTasksResponse struct {
 	AccountId          *string              `json:"accountId,omitempty"`
 	Description        *string              `json:"description,omitempty"`
+	DocumentsMessage   *string              `json:"documentsMessage,omitempty"`
 	Empty              *bool                `json:"empty,omitempty"`
 	Error              *ErrorResponseSchema `json:"error,omitempty"`
 	ErrorDescription   *string              `json:"errorDescription,omitempty"`
+	FileData           *FileData            `json:"fileData,omitempty"`
+	FormDetails        *[]FormDetails       `json:"formDetails,omitempty"`
 	HasError           *bool                `json:"hasError,omitempty"`
 	PendingTaskPresent *bool                `json:"pendingTaskPresent,omitempty"`
 	PendingTasks       *[]PendingTask       `json:"pendingTasks,omitempty"`
@@ -16187,9 +16225,12 @@ type RegistrationTask struct {
 type RegistrationTasksResponse struct {
 	AccountId               *string              `json:"accountId,omitempty"`
 	Description             *string              `json:"description,omitempty"`
+	DocumentsMessage        *string              `json:"documentsMessage,omitempty"`
 	Empty                   *bool                `json:"empty,omitempty"`
 	Error                   *ErrorResponseSchema `json:"error,omitempty"`
 	ErrorDescription        *string              `json:"errorDescription,omitempty"`
+	FileData                *FileData            `json:"fileData,omitempty"`
+	FormDetails             *[]FormDetails       `json:"formDetails,omitempty"`
 	HasError                *bool                `json:"hasError,omitempty"`
 	RegistrationTaskPresent *bool                `json:"registrationTaskPresent,omitempty"`
 	RegistrationTasks       *[]RegistrationTask  `json:"registrationTasks,omitempty"`
@@ -24709,6 +24750,9 @@ type GetAccountsLoginMessagesParams struct {
 // GetAccountsTasksParams defines parameters for GetAccountsTasks.
 type GetAccountsTasksParams struct {
 	Type *GetAccountsTasksParamsType `form:"type,omitempty" json:"type,omitempty"`
+
+	// GetDocs Set to T to include the submitted CIP documents (Proof of Identity, Proof of Address, ...) as base64 content. Any other value or no value: no documents.
+	GetDocs *string `form:"getDocs,omitempty" json:"getDocs,omitempty"`
 }
 
 // GetAccountsTasksParamsType defines parameters for GetAccountsTasks.
@@ -25169,11 +25213,11 @@ type FetchDividends1Params struct {
 	// CustAcctId Customer account ID
 	CustAcctId string `form:"custAcctId" json:"custAcctId"`
 
-	// Year Tax year (e.g. 2023)
-	Year string `form:"year" json:"year"`
+	// Year Tax year(s): comma separated or repeated (e.g. 2023,2024), or * for all supported years
+	Year []string `form:"year" json:"year"`
 
-	// CountryCode Country code (e.g. DE)
-	CountryCode string `form:"countryCode" json:"countryCode"`
+	// CountryCode Country code(s): comma separated or repeated (e.g. DE,CH), or * for all supported countries
+	CountryCode []string `form:"countryCode" json:"countryCode"`
 
 	// XRequestID Unique identifier for each HTTP request for tracing and debugging purposes
 	XRequestID *string `json:"X-Request-ID,omitempty"`
@@ -31311,7 +31355,7 @@ type ClientInterface interface {
 
 	// FetchDividends1 Fetch Dividend Details
 	//
-	// Retrieves dividend details for the given customer account, year, and country.<br><br>**Scope**: `tax-vouchers.read`<br>**Security Policy**: `HTTPS`
+	// Retrieves dividend details for the given customer account, years and countries. Use * for all supported years/countries. Unsupported years or countries are rejected with 400.<br><br>**Scope**: `tax-vouchers.read`<br>**Security Policy**: `HTTPS`
 	//
 	// Corresponds with GET /gw/api/v1/tax-vouchers/dividends (the `FetchDividends1` operationId).
 	FetchDividends1(ctx context.Context, params *FetchDividends1Params, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -34365,7 +34409,7 @@ func (c *Client) GetActiveCountryList(ctx context.Context, params *GetActiveCoun
 
 // FetchDividends1 Fetch Dividend Details
 //
-// Retrieves dividend details for the given customer account, year, and country.<br><br>**Scope**: `tax-vouchers.read`<br>**Security Policy**: `HTTPS`
+// Retrieves dividend details for the given customer account, years and countries. Use * for all supported years/countries. Unsupported years or countries are rejected with 400.<br><br>**Scope**: `tax-vouchers.read`<br>**Security Policy**: `HTTPS`
 //
 // Corresponds with GET /gw/api/v1/tax-vouchers/dividends (the `FetchDividends1` operationId).
 func (c *Client) FetchDividends1(ctx context.Context, params *FetchDividends1Params, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -38232,6 +38276,18 @@ func NewGetAccountsTasksRequest(server string, accountId string, params *GetAcco
 
 		}
 
+		if params.GetDocs != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "getDocs", *params.GetDocs, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -40808,20 +40864,28 @@ func NewFetchDividends1Request(server string, params *FetchDividends1Params) (*h
 			}
 		}
 
-		if queryFrag, err := runtime.StyleParamWithOptions("form", false, "year", params.Year, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
+		if params.Year != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "year", params.Year, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
 			}
+
 		}
 
-		if queryFrag, err := runtime.StyleParamWithOptions("form", false, "countryCode", params.CountryCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
+		if params.CountryCode != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "countryCode", params.CountryCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
 			}
+
 		}
 
 		if encoded := queryValues.Encode(); encoded != "" {
@@ -47797,7 +47861,7 @@ type ClientWithResponsesInterface interface {
 
 	// FetchDividends1WithResponse Fetch Dividend Details
 	//
-	// Retrieves dividend details for the given customer account, year, and country.<br><br>**Scope**: `tax-vouchers.read`<br>**Security Policy**: `HTTPS`
+	// Retrieves dividend details for the given customer account, years and countries. Use * for all supported years/countries. Unsupported years or countries are rejected with 400.<br><br>**Scope**: `tax-vouchers.read`<br>**Security Policy**: `HTTPS`
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -53418,12 +53482,12 @@ type CreateTaxVoucherRequestsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *[]TaxVoucherDTO
-	// JSON400 the response for an HTTP 400 `application/json` response
-	JSON400 *ErrorResponseSchema
-	// JSON401 the response for an HTTP 401 `application/json` response
-	JSON401 *ErrorResponseSchema
-	// JSON500 the response for an HTTP 500 `application/json` response
-	JSON500 *ErrorResponseSchema
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ErrorResponseSchema
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *ErrorResponseSchema
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *ErrorResponseSchema
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -53431,19 +53495,19 @@ func (r CreateTaxVoucherRequestsResponse) GetJSON200() *[]TaxVoucherDTO {
 	return r.JSON200
 }
 
-// GetJSON400 returns the response for an HTTP 400 `application/json` response
-func (r CreateTaxVoucherRequestsResponse) GetJSON400() *ErrorResponseSchema {
-	return r.JSON400
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r CreateTaxVoucherRequestsResponse) GetApplicationproblemJSON400() *ErrorResponseSchema {
+	return r.ApplicationproblemJSON400
 }
 
-// GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r CreateTaxVoucherRequestsResponse) GetJSON401() *ErrorResponseSchema {
-	return r.JSON401
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r CreateTaxVoucherRequestsResponse) GetApplicationproblemJSON401() *ErrorResponseSchema {
+	return r.ApplicationproblemJSON401
 }
 
-// GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r CreateTaxVoucherRequestsResponse) GetJSON500() *ErrorResponseSchema {
-	return r.JSON500
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r CreateTaxVoucherRequestsResponse) GetApplicationproblemJSON500() *ErrorResponseSchema {
+	return r.ApplicationproblemJSON500
 }
 
 // GetBody returns the raw response body bytes
@@ -53480,8 +53544,8 @@ type GetActiveCountryListResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *[]Country
-	// JSON500 the response for an HTTP 500 `application/json` response
-	JSON500 *ErrorResponseSchema
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *ErrorResponseSchema
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -53489,9 +53553,9 @@ func (r GetActiveCountryListResponse) GetJSON200() *[]Country {
 	return r.JSON200
 }
 
-// GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r GetActiveCountryListResponse) GetJSON500() *ErrorResponseSchema {
-	return r.JSON500
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r GetActiveCountryListResponse) GetApplicationproblemJSON500() *ErrorResponseSchema {
+	return r.ApplicationproblemJSON500
 }
 
 // GetBody returns the raw response body bytes
@@ -53528,12 +53592,12 @@ type FetchDividends1Response struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *[]DividendDTO
-	// JSON400 the response for an HTTP 400 `application/json` response
-	JSON400 *ErrorResponseSchema
-	// JSON401 the response for an HTTP 401 `application/json` response
-	JSON401 *ErrorResponseSchema
-	// JSON500 the response for an HTTP 500 `application/json` response
-	JSON500 *ErrorResponseSchema
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ErrorResponseSchema
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *ErrorResponseSchema
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *ErrorResponseSchema
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -53541,19 +53605,19 @@ func (r FetchDividends1Response) GetJSON200() *[]DividendDTO {
 	return r.JSON200
 }
 
-// GetJSON400 returns the response for an HTTP 400 `application/json` response
-func (r FetchDividends1Response) GetJSON400() *ErrorResponseSchema {
-	return r.JSON400
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r FetchDividends1Response) GetApplicationproblemJSON400() *ErrorResponseSchema {
+	return r.ApplicationproblemJSON400
 }
 
-// GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r FetchDividends1Response) GetJSON401() *ErrorResponseSchema {
-	return r.JSON401
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r FetchDividends1Response) GetApplicationproblemJSON401() *ErrorResponseSchema {
+	return r.ApplicationproblemJSON401
 }
 
-// GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r FetchDividends1Response) GetJSON500() *ErrorResponseSchema {
-	return r.JSON500
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r FetchDividends1Response) GetApplicationproblemJSON500() *ErrorResponseSchema {
+	return r.ApplicationproblemJSON500
 }
 
 // GetBody returns the raw response body bytes
@@ -53590,8 +53654,8 @@ type GetYearsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *[]int64
-	// JSON500 the response for an HTTP 500 `application/json` response
-	JSON500 *ErrorResponseSchema
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *ErrorResponseSchema
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -53599,9 +53663,9 @@ func (r GetYearsResponse) GetJSON200() *[]int64 {
 	return r.JSON200
 }
 
-// GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r GetYearsResponse) GetJSON500() *ErrorResponseSchema {
-	return r.JSON500
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r GetYearsResponse) GetApplicationproblemJSON500() *ErrorResponseSchema {
+	return r.ApplicationproblemJSON500
 }
 
 // GetBody returns the raw response body bytes
@@ -53636,27 +53700,27 @@ func (r GetYearsResponse) ContentType() string {
 type DownloadFileResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	// JSON401 the response for an HTTP 401 `application/json` response
-	JSON401 *ErrorResponseSchema
-	// JSON404 the response for an HTTP 404 `application/json` response
-	JSON404 *ErrorResponseSchema
-	// JSON500 the response for an HTTP 500 `application/json` response
-	JSON500 *ErrorResponseSchema
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ErrorResponseSchema
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *ErrorResponseSchema
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *ErrorResponseSchema
 }
 
-// GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r DownloadFileResponse) GetJSON401() *ErrorResponseSchema {
-	return r.JSON401
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r DownloadFileResponse) GetApplicationproblemJSON400() *ErrorResponseSchema {
+	return r.ApplicationproblemJSON400
 }
 
-// GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r DownloadFileResponse) GetJSON404() *ErrorResponseSchema {
-	return r.JSON404
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DownloadFileResponse) GetApplicationproblemJSON401() *ErrorResponseSchema {
+	return r.ApplicationproblemJSON401
 }
 
-// GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r DownloadFileResponse) GetJSON500() *ErrorResponseSchema {
-	return r.JSON500
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r DownloadFileResponse) GetApplicationproblemJSON500() *ErrorResponseSchema {
+	return r.ApplicationproblemJSON500
 }
 
 // GetBody returns the raw response body bytes
@@ -53693,12 +53757,12 @@ type GetCurrentState1Response struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *TaxVoucherDTO
-	// JSON401 the response for an HTTP 401 `application/json` response
-	JSON401 *ErrorResponseSchema
-	// JSON404 the response for an HTTP 404 `application/json` response
-	JSON404 *ErrorResponseSchema
-	// JSON500 the response for an HTTP 500 `application/json` response
-	JSON500 *ErrorResponseSchema
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *ErrorResponseSchema
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *ErrorResponseSchema
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *ErrorResponseSchema
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -53706,19 +53770,19 @@ func (r GetCurrentState1Response) GetJSON200() *TaxVoucherDTO {
 	return r.JSON200
 }
 
-// GetJSON401 returns the response for an HTTP 401 `application/json` response
-func (r GetCurrentState1Response) GetJSON401() *ErrorResponseSchema {
-	return r.JSON401
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r GetCurrentState1Response) GetApplicationproblemJSON400() *ErrorResponseSchema {
+	return r.ApplicationproblemJSON400
 }
 
-// GetJSON404 returns the response for an HTTP 404 `application/json` response
-func (r GetCurrentState1Response) GetJSON404() *ErrorResponseSchema {
-	return r.JSON404
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetCurrentState1Response) GetApplicationproblemJSON401() *ErrorResponseSchema {
+	return r.ApplicationproblemJSON401
 }
 
-// GetJSON500 returns the response for an HTTP 500 `application/json` response
-func (r GetCurrentState1Response) GetJSON500() *ErrorResponseSchema {
-	return r.JSON500
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r GetCurrentState1Response) GetApplicationproblemJSON500() *ErrorResponseSchema {
+	return r.ApplicationproblemJSON500
 }
 
 // GetBody returns the raw response body bytes
@@ -63615,7 +63679,7 @@ func (c *ClientWithResponses) GetActiveCountryListWithResponse(ctx context.Conte
 
 // FetchDividends1WithResponse Fetch Dividend Details
 //
-// Retrieves dividend details for the given customer account, year, and country.<br><br>**Scope**: `tax-vouchers.read`<br>**Security Policy**: `HTTPS`
+// Retrieves dividend details for the given customer account, years and countries. Use * for all supported years/countries. Unsupported years or countries are rejected with 400.<br><br>**Scope**: `tax-vouchers.read`<br>**Security Policy**: `HTTPS`
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -69482,21 +69546,21 @@ func ParseCreateTaxVoucherRequestsResponse(rsp *http.Response) (*CreateTaxVouche
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSON400 = &dest
+		response.ApplicationproblemJSON400 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest ErrorResponseSchema
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSON401 = &dest
+		response.ApplicationproblemJSON401 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest ErrorResponseSchema
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSON500 = &dest
+		response.ApplicationproblemJSON500 = &dest
 
 	}
 
@@ -69529,7 +69593,7 @@ func ParseGetActiveCountryListResponse(rsp *http.Response) (*GetActiveCountryLis
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSON500 = &dest
+		response.ApplicationproblemJSON500 = &dest
 
 	}
 
@@ -69562,21 +69626,21 @@ func ParseFetchDividends1Response(rsp *http.Response) (*FetchDividends1Response,
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSON400 = &dest
+		response.ApplicationproblemJSON400 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest ErrorResponseSchema
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSON401 = &dest
+		response.ApplicationproblemJSON401 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest ErrorResponseSchema
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSON500 = &dest
+		response.ApplicationproblemJSON500 = &dest
 
 	}
 
@@ -69609,7 +69673,7 @@ func ParseGetYearsResponse(rsp *http.Response) (*GetYearsResponse, error) {
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSON500 = &dest
+		response.ApplicationproblemJSON500 = &dest
 
 	}
 
@@ -69630,26 +69694,26 @@ func ParseDownloadFileResponse(rsp *http.Response) (*DownloadFileResponse, error
 	}
 
 	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponseSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest ErrorResponseSchema
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest ErrorResponseSchema
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
+		response.ApplicationproblemJSON401 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest ErrorResponseSchema
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSON500 = &dest
+		response.ApplicationproblemJSON500 = &dest
 
 	}
 
@@ -69677,26 +69741,26 @@ func ParseGetCurrentState1Response(rsp *http.Response) (*GetCurrentState1Respons
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorResponseSchema
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
 		var dest ErrorResponseSchema
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest ErrorResponseSchema
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
+		response.ApplicationproblemJSON401 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest ErrorResponseSchema
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
-		response.JSON500 = &dest
+		response.ApplicationproblemJSON500 = &dest
 
 	}
 
